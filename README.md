@@ -6,24 +6,22 @@
 - **Tải bản mới nhất (`v3.3.0` — macOS Apple Silicon `.dmg`):** https://github.com/hauvuvan/PDFLabs/releases/latest/download/PDFLabs-3.3.0-macOS-arm64.dmg
 - **Tất cả bản phát hành:** https://github.com/hauvuvan/PDFLabs/releases
 
-## Thông tin gói cài đặt v3.3.0 (Build 18)
+## Thông tin gói cài đặt v3.3.0 (Build 19)
 
 - **Tệp:** `PDFLabs-3.3.0-macOS-arm64.dmg`
-- **Dung lượng:** `93,7 MB` (`98.197.943` byte)
+- **Dung lượng:** `94,5 MB` (`99.098.332` byte)
+- **Xác thực:** Đã ký **Apple Developer ID Application** & **Apple Notarized** (Stapled)
 - **Yêu cầu hệ thống:** macOS 14.0+ (Apple Silicon M1 / M2 / M3 / M4)
 - **SHA-256:**
   ```text
-  321ff0f2ba9b3f6bf5cafdf6dfea9d8b25379d3f7746e13afa2bcb4f712bcd5f
+  e53cb2d2db473a2e77fa8b1d42fec7f59117f1319d8411abde85e53e2bc74f39
   ```
 
 ## Hướng dẫn cài đặt 3 bước trên macOS
 
 1. **Mở tệp `.dmg`** và kéo **PDFLabs** vào thư mục **Applications**.
-2. **Mở lần đầu:** Vì ứng dụng được ký cục bộ chưa qua Apple Notarization, bấm chuột phải vào `PDFLabs.app` → **Mở**, hoặc chạy lệnh sau trong Terminal:
-   ```bash
-   xattr -cr /Applications/PDFLabs.app
-   ```
-3. **Mở PDFLabs** và sử dụng (tuỳ chọn chạy `ollama pull qwen2.5vl:7b` để dùng OCR Toán/Bảng & Trợ lý AI 100% offline).
+2. **Mở trực tiếp:** Đã ký Apple Developer ID & Apple Notarized — tải về, kéo vào Applications và mở trực tiếp không cảnh báo.
+3. **Sử dụng OCR & AI offline (tuỳ chọn):** Chạy `ollama pull qwen2.5vl:7b` để dùng OCR Toán/Bảng & Trợ lý AI 100% offline.
 
 ---
 
