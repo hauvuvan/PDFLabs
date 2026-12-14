@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PDFLabs — Bộ công cụ PDF native cho macOS</title>
-  <meta name="description" content="PDFLabs là bộ công cụ PDF native cho macOS Apple Silicon: OCR toán học và bảng phức tạp 1 chạm, xem PDF đa tab kèm trợ lý AI cục bộ, xử lý hàng loạt hoàn toàn offline.">
+  <meta name="description" content="PDFLabs là bộ công cụ PDF native cho macOS Apple Silicon: nổi bật với Dịch thuật PDF tức thì & giữ nguyên bố cục (bôi đen dịch ngay ⌘T, song ngữ 2 cột), OCR toán học và bảng 1 chạm, cùng trợ lý AI cục bộ.">
   <meta property="og:title" content="PDFLabs — Bộ công cụ PDF native cho macOS">
-  <meta property="og:description" content="OCR toán học, xem PDF đa tab kèm trợ lý AI cục bộ, tự động hoá tài liệu và đề thi hoàn toàn offline trên Apple Silicon.">
+  <meta property="og:description" content="Dịch thuật PDF tức thì & giữ nguyên bố cục, OCR toán học, xem PDF đa tab kèm trợ lý AI cục bộ hoàn toàn offline trên Apple Silicon.">
   <meta property="og:image" content="assets/screen-main.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -410,6 +410,121 @@
       display: flex;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    /* Translation Preview Card */
+    .translate-preview {
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .translate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .translate-bar-title {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .translate-shortcut {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #93c5fd;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .translate-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .translate-col {
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .translate-col + .translate-col {
+      border-left: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .translate-col-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .translate-highlight {
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--text);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .translate-math {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .translate-popup {
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .translate-popup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .translate-popup-head strong {
+      color: var(--text);
+      font-weight: 550;
+    }
+
+    .translate-popup-head span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .translate-popup p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin: 0;
     }
 
     /* Numbered Capabilities Grid (01-06) */
@@ -843,6 +958,15 @@
         flex-direction: column;
         gap: 2px;
       }
+
+      .translate-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .translate-col + .translate-col {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
     }
   </style>
 </head>
@@ -871,7 +995,7 @@
         </div>
         <h1>Bộ công cụ PDF native cho macOS.</h1>
         <p class="hero-subtitle">
-          OCR công thức toán và bảng phức tạp 1 chạm, trình xem PDF đa tab kèm trợ lý AI cục bộ, và quy trình tự động hoá tài liệu chạy hoàn toàn offline trên máy Mac.
+          Dịch thuật PDF tức thì &amp; giữ nguyên bố cục khi đang đọc, kết hợp OCR toán học, bảng phức tạp 1 chạm và trợ lý AI cục bộ chạy hoàn toàn offline trên Apple Silicon.
         </p>
         <div class="hero-actions">
           <a href="https://github.com/hauvuvan/PDFLabs/releases/download/v3.3.0/PDFLabs-3.3.0-macOS-arm64.dmg" class="btn btn-primary" id="hero-download-btn">Tải PDFLabs 3.3.0 (.dmg)</a>
@@ -897,6 +1021,57 @@
           <article class="feature-row">
             <div class="feature-copy">
               <span class="feature-index">01</span>
+              <h3>Dịch thuật PDF thông minh — tức thì &amp; giữ nguyên bố cục</h3>
+              <p>
+                Đọc tài liệu ngoại ngữ liền mạch như tiếng mẹ đẻ: bôi đen để dịch ngay theo ngữ cảnh hoặc dịch toàn bộ tệp PDF mà vẫn bảo toàn ảnh, đồ thị và công thức toán học.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Dịch khi bôi đen</strong><span>Nhấn <code>⌘T</code> hoặc bật tự động để dịch từ, câu, đoạn kèm chế độ <strong>Giải thích chi tiết</strong> (từ vựng, cấu trúc câu, thuật ngữ chuyên ngành) cho 7 ngôn ngữ</span></li>
+                <li><strong>Giữ nguyên bố cục</strong><span>Thay chữ dịch vào đúng khung trang gốc, giữ nguyên hình ảnh, đồ thị, liên kết và bảo toàn công thức Toán LaTeX</span></li>
+                <li><strong>Song ngữ 2 cột</strong><span>Xuất bản đối chiếu 2 cột (<code>Gốc | Dịch</code>) hoặc chế độ Xen kẽ — tối ưu cho giáo trình, bài báo khoa học và đề thi quốc tế</span></li>
+                <li><strong>Offline &amp; Cloud</strong><span>Chạy cục bộ qua <code>llama-server</code> / Ollama giữ model nóng trong RAM (Qwen3 4B, TranslateGemma 4B, Qwen2.5 7B) hoặc kết nối Gemini / OpenAI</span></li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="translate-preview">
+                <div class="translate-bar">
+                  <span class="translate-bar-title">Song ngữ 2 cột · Gốc | Dịch</span>
+                  <span class="translate-shortcut">⌘T · Dịch nhanh</span>
+                </div>
+                <div class="translate-columns">
+                  <div class="translate-col">
+                    <span class="translate-col-label">Gốc (EN)</span>
+                    <p>
+                      The <span class="translate-highlight">eigenvalue decomposition</span> of a symmetric matrix satisfies <span class="translate-math">A = QΛQᵀ</span>, preserving orthogonal structure across transformations.
+                    </p>
+                  </div>
+                  <div class="translate-col">
+                    <span class="translate-col-label">Dịch (VI)</span>
+                    <p>
+                      Phép phân rã trị riêng của một ma trận đối xứng thoả mãn <span class="translate-math">A = QΛQᵀ</span>, bảo toàn cấu trúc trực giao qua các phép biến đổi.
+                    </p>
+                  </div>
+                </div>
+                <div class="translate-popup">
+                  <div class="translate-popup-head">
+                    <strong>Giải thích chi tiết · eigenvalue decomposition</strong>
+                    <span>llama-server · Qwen3 4B</span>
+                  </div>
+                  <p>
+                    Thuật ngữ Đại số tuyến tính: biểu diễn ma trận vuông thành tích các ma trận chứa vectơ riêng (<code>Q</code>) và giá trị riêng trên đường chéo (<code>Λ</code>).
+                  </p>
+                </div>
+              </div>
+              <div class="media-caption">
+                <span>7 ngôn ngữ · Bảo toàn LaTeX &amp; hình vẽ</span>
+                <span>Offline (llama.cpp / Ollama) &amp; Cloud API</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-row reverse">
+            <div class="feature-copy">
+              <span class="feature-index">02</span>
               <h3>OCR Toán &amp; Bảng phức tạp 1 chạm</h3>
               <p>
                 Chuyển đề thi, tài liệu scan chứa công thức toán, bảng biến thiên và bảng dữ liệu nhiều cột thành văn bản sạch sẵn sàng biên tập mà không cần gõ lại.
@@ -917,9 +1092,9 @@
             </div>
           </article>
 
-          <article class="feature-row reverse">
+          <article class="feature-row">
             <div class="feature-copy">
-              <span class="feature-index">02</span>
+              <span class="feature-index">03</span>
               <h3>Xem PDF đa tab &amp; Trợ lý AI cục bộ</h3>
               <p>
                 Đọc nhiều tài liệu song song trong cùng cửa sổ native, đối chiếu hai bản PDF cạnh nhau và đặt câu hỏi trực tiếp trên từng trang hoặc vùng chụp chọn.
@@ -939,11 +1114,11 @@
           <div class="automation-block">
             <div class="automation-head">
               <div>
-                <span class="feature-index">03</span>
+                <span class="feature-index">04</span>
                 <h3>Tự động hoá tài liệu &amp; Đề thi</h3>
               </div>
               <p>
-                Từ xử lý watermark phức tạp, dịch thuật giữ nguyên bố cục đến trộn đề thi và kết nối agent qua MCP — toàn bộ quy trình vận hành gọn trong một ứng dụng duy nhất.
+                Từ xử lý watermark phức tạp, dịch thuật hàng loạt đến trộn đề thi và kết nối agent qua MCP — toàn bộ quy trình vận hành gọn trong một ứng dụng duy nhất.
               </p>
             </div>
             <div class="numbered-grid">
@@ -954,8 +1129,8 @@
               </div>
               <div class="numbered-item">
                 <span class="num">02</span>
-                <h4>Dịch giữ bố cục &amp; Song ngữ 2 cột</h4>
-                <p>Dịch trực tiếp tài liệu PDF bảo toàn định dạng gốc hoặc xuất bản song ngữ đối chiếu 2 cột phục vụ nghiên cứu và giảng dạy.</p>
+                <h4>Dịch hàng loạt &amp; Xuất song ngữ</h4>
+                <p>Đưa tác vụ dịch giữ nguyên bố cục hoặc xuất PDF song ngữ 2 cột vào quy trình xử lý hàng loạt cho giáo trình và tài liệu chuyên ngành.</p>
               </div>
               <div class="numbered-item">
                 <span class="num">03</span>

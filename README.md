@@ -1,10 +1,17 @@
 # PDFLabs cho macOS
 
-**PDFLabs** là bộ công cụ xử lý PDF chuyên sâu, OCR Toán & Bảng 1 chạm và Trợ lý AI cục bộ thiết kế riêng cho macOS (Apple Silicon).
+**PDFLabs** là bộ công cụ xử lý PDF native cho macOS (Apple Silicon): nổi bật với **Dịch thuật PDF tức thì & giữ nguyên bố cục** (bôi đen dịch ngay `⌘T`, xuất bản song ngữ 2 cột, chạy offline hoặc Cloud API), cùng **OCR Toán & Bảng 1 chạm** và **Trợ lý AI cục bộ**.
 
 - **Trang giới thiệu & tải về:** https://hauvuvan.github.io/PDFLabs/
 - **Tải bản mới nhất (`v3.3.0` — macOS Apple Silicon `.dmg`):** https://github.com/hauvuvan/PDFLabs/releases/latest/download/PDFLabs-3.3.0-macOS-arm64.dmg
 - **Tất cả bản phát hành:** https://github.com/hauvuvan/PDFLabs/releases
+
+## Điểm nhấn tính năng
+
+- **Dịch thuật PDF thông minh:** Bôi đen từ/câu/đoạn để dịch tức thì (`⌘T` hoặc tự động) kèm Giải thích chi tiết cho 7 ngôn ngữ; dịch toàn bộ PDF giữ nguyên bố cục, ảnh, đồ thị và công thức Toán LaTeX; xuất bản Song ngữ 2 cột (`Gốc | Dịch`) hoặc Xen kẽ; hỗ trợ cả Offline (`llama-server` / Ollama với Qwen3 4B, TranslateGemma 4B, Qwen2.5 7B) lẫn Cloud API (Gemini / OpenAI).
+- **OCR Toán & Bảng phức tạp 1 chạm:** Xuất Word (OMML / MathType) và Excel (`.xlsx`) giữ nguyên cấu trúc bảng và tự động cắt hình vẽ.
+- **Xem PDF đa tab & Trợ lý AI cục bộ:** So sánh 2 file PDF song song, khoanh vùng hỏi đáp trực tiếp trên trang.
+- **Tự động hoá tài liệu & Đề thi:** Xoá/thêm watermark hàng loạt, trộn đề thi, Pipeline 1 chạm, Watch Folder, MCP Server 32 tools và `pdflabs` CLI.
 
 ## Thông tin gói cài đặt v3.3.0 (Build 19)
 
