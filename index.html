@@ -1,51 +1,37 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDFLabs v3.3.0 — Bộ công cụ PDF, OCR Toán/Bảng &amp; AI cục bộ cho macOS</title>
-  <meta name="description" content="PDFLabs v3.3.0 cho macOS Apple Silicon: Xem PDF đa tab, OCR 1 chạm ra Word Toán OMML/MathType &amp; Excel gộp ô, Trợ lý AI cục bộ Ollama/GGUF, Watermark, Dịch giữ bố cục, Trộn đề thi &amp; MCP Server." />
-  <meta property="og:title" content="PDFLabs v3.3.0 cho macOS (Apple Silicon)" />
-  <meta property="og:description" content="Bộ công cụ xử lý PDF chuyên sâu, OCR Toán &amp; Bảng 1 chạm, Trợ lý AI 100% cục bộ cho macOS." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hauvuvan.github.io/PDFLabs/" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDFLabs — Bộ công cụ PDF native cho macOS</title>
+  <meta name="description" content="PDFLabs là bộ công cụ PDF native cho macOS Apple Silicon: OCR toán học và bảng phức tạp 1 chạm, xem PDF đa tab kèm trợ lý AI cục bộ, xử lý hàng loạt hoàn toàn offline.">
+  <meta property="og:title" content="PDFLabs — Bộ công cụ PDF native cho macOS">
+  <meta property="og:description" content="OCR toán học, xem PDF đa tab kèm trợ lý AI cục bộ, tự động hoá tài liệu và đề thi hoàn toàn offline trên Apple Silicon.">
+  <meta property="og:image" content="assets/screen-main.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <style>
     :root {
-      --bg: #f5f5f7;
-      --surface: #ffffff;
-      --surface-subtle: #fbfbfd;
-      --text: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --border: rgba(0, 0, 0, 0.08);
-      --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --accent-soft: rgba(0, 113, 227, 0.1);
-      --code-bg: #f2f2f7;
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.07);
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 10px;
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --bg-subtle: #16161a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1080px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b0b0d;
-        --surface: #161618;
-        --surface-subtle: #1c1c1f;
-        --text: #f5f5f7;
-        --text-secondary: #a1a1a6;
-        --border: rgba(255, 255, 255, 0.1);
-        --accent: #2997ff;
-        --accent-hover: #47a6ff;
-        --accent-soft: rgba(41, 151, 255, 0.16);
-        --code-bg: #222226;
-        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
-        --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45);
-      }
-    }
-
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -53,431 +39,809 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
     a {
-      color: var(--accent);
+      color: inherit;
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     .container {
-      max-width: 1080px;
+      width: 100%;
+      max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Top Nav */
-    header.nav {
+    /* Navbar */
+    .nav {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.78);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      height: 58px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 24px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 15px;
+      font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--text);
     }
 
-    .brand:hover {
-      text-decoration: none;
-    }
-
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #0a84ff, #5e5ce6);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      box-shadow: 0 4px 12px rgba(10, 132, 255, 0.35);
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.9rem;
+      gap: 28px;
     }
 
     .nav-links a {
+      font-size: 13.5px;
       color: var(--text-secondary);
-      font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
       color: var(--text);
-      text-decoration: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(0.5px);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-sm {
+      font-size: 13px;
+      padding: 6px 13px;
+      border-radius: 7px;
     }
 
     /* Hero */
     .hero {
-      padding: 72px 0 56px;
+      position: relative;
+      padding: 88px 0 72px;
       text-align: center;
     }
 
-    .badge {
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      height: 440px;
+      background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0.02) 48%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
     .hero h1 {
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
-      font-weight: 750;
+      font-size: clamp(36px, 5.4vw, 60px);
+      font-weight: 650;
       letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin-bottom: 18px;
+      line-height: 1.08;
+      max-width: 760px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #ffffff 30%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .hero p.lead {
-      max-width: 720px;
-      margin: 0 auto 30px;
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    .hero-subtitle {
+      font-size: clamp(16px, 1.8vw, 18.5px);
       color: var(--text-secondary);
-      letter-spacing: -0.01em;
+      max-width: 620px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+      font-weight: 400;
     }
 
-    .cta-group {
+    .hero-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin-bottom: 26px;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 1.02rem;
-      box-shadow: 0 8px 24px rgba(0, 113, 227, 0.28);
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      text-decoration: none;
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(0, 113, 227, 0.34);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 22px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.96rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      text-decoration: none;
-      transform: translateY(-1px);
-      border-color: var(--accent);
-    }
-
-    .meta-card {
-      max-width: 760px;
+    .hero-frame {
+      position: relative;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 16px 20px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      text-align: left;
-      font-size: 0.88rem;
+      padding: 8px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow:
+        0 32px 80px -20px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+    }
+
+    /* Sections */
+    section {
+      padding: 88px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 600px;
+      margin-bottom: 56px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.4vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
       color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Feature Showcase Blocks */
+    .feature-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .feature-row.reverse {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    }
+
+    .feature-row.reverse .feature-media {
+      order: -1;
+    }
+
+    .feature-index {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      margin-bottom: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feature-copy h3 {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+
+    .feature-copy p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      margin-bottom: 24px;
+    }
+
+    .spec-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .spec-list strong {
+      color: var(--text);
+      font-weight: 500;
+      min-width: 124px;
+      flex-shrink: 0;
+    }
+
+    .feature-media {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      padding: 10px;
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .feature-media img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .feature-media-portrait {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08), transparent 65%), var(--bg-elevated);
+    }
+
+    .feature-media-portrait img {
+      width: auto;
+      max-height: 520px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .media-caption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Numbered Capabilities Grid (01-06) */
+    .automation-block {
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .automation-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    .automation-head h3 {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+    }
+
+    .automation-head p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .numbered-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+
+    .numbered-item {
+      padding: 24px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .meta-row {
+    .numbered-item .num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .numbered-item h4 {
+      font-size: 15px;
+      font-weight: 550;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .numbered-item p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    /* Downloads */
+    .release-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 36px;
+    }
+
+    .release-card-top {
       display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
       flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .release-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .pill-latest {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .release-meta-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .release-card h3 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .release-card-sub {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .release-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sha-bar {
+      margin-top: 20px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .meta-pills {
-      display: flex;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
     }
 
-    .meta-pills strong {
-      color: var(--text);
-    }
-
-    .sha-box {
+    .sha-content {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--code-bg);
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      color: var(--text);
-      overflow-x: auto;
-    }
-
-    .sha-box code {
-      word-break: break-all;
+      gap: 12px;
+      min-width: 0;
       flex: 1;
     }
 
-    .copy-btn {
+    .sha-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
       flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
+    }
+
+    .sha-value {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 5px 11px;
       cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      flex-shrink: 0;
     }
 
     .copy-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    /* Sections */
-    section {
-      padding: 44px 0;
+    .copy-btn.copied {
+      color: #86efac;
+      border-color: rgba(134, 239, 172, 0.35);
     }
 
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 36px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-    }
-
-    /* Feature Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
+    /* All Releases Table */
+    .releases-table-wrap {
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      overflow: hidden;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
+    .releases-table-head {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .card h3 {
-      font-size: 1.04rem;
-      font-weight: 650;
-      letter-spacing: -0.015em;
-      margin-bottom: 8px;
-      line-height: 1.35;
+    .releases-table-head h4 {
+      font-size: 14.5px;
+      font-weight: 550;
+      letter-spacing: -0.01em;
     }
 
-    .card p {
-      font-size: 0.92rem;
+    .releases-status {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .releases-table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    th {
+      padding: 12px 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
       color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .td-version {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .td-date {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .td-notes {
+      max-width: 380px;
       line-height: 1.55;
     }
 
-    /* Install Steps */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+    .asset-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 240px;
     }
 
-    .step {
-      background: var(--surface);
+    .asset-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px 24px;
-      box-shadow: var(--shadow-sm);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .asset-link:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .asset-size {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.92rem;
-      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .step h3 {
-      font-size: 1.06rem;
-      font-weight: 650;
-      margin-bottom: 10px;
+    .step-card h3 {
+      font-size: 16px;
+      font-weight: 550;
+      letter-spacing: -0.015em;
     }
 
-    .step p {
-      font-size: 0.92rem;
+    .step-card p {
+      font-size: 14px;
       color: var(--text-secondary);
-      margin-bottom: 12px;
+      line-height: 1.6;
+      flex: 1;
     }
 
-    .cmd {
-      display: block;
-      background: var(--code-bg);
-      color: var(--text);
+    .code-box {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .code-box code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
       overflow-x: auto;
       white-space: nowrap;
     }
 
-    /* System Requirements */
-    .req-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px 28px;
-      box-shadow: var(--shadow-sm);
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
       gap: 20px;
     }
 
-    .req-list {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 28px;
-      font-size: 0.94rem;
+    .footer-links a {
       color: var(--text-secondary);
+      transition: color 0.15s ease;
     }
 
-    .req-list strong {
+    .footer-links a:hover {
       color: var(--text);
     }
 
-    footer {
-      margin-top: 32px;
-      padding: 28px 0 44px;
-      border-top: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-      text-align: center;
-    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .feature-row,
+      .feature-row.reverse,
+      .automation-head {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
 
-    footer .links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-top: 10px;
+      .feature-row.reverse .feature-media {
+        order: 0;
+      }
+
+      .numbered-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 640px) {
       .nav-links {
-        gap: 14px;
-        font-size: 0.84rem;
+        display: none;
       }
+
       .hero {
-        padding: 48px 0 36px;
+        padding: 64px 0 56px;
       }
-      .btn-primary,
-      .btn-secondary {
-        width: 100%;
-        justify-content: center;
+
+      section {
+        padding: 64px 0;
+      }
+
+      .release-card {
+        padding: 22px;
+      }
+
+      .spec-list li {
+        flex-direction: column;
+        gap: 2px;
       }
     }
   </style>
@@ -485,180 +849,446 @@
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a class="brand" href="#">
-        <span class="brand-icon">P</span>
+      <a href="#" class="brand">
+        <img src="assets/app-icon.png" alt="Biểu tượng ứng dụng PDFLabs" width="26" height="26">
         <span>PDFLabs</span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#tinh-nang">Tính năng</a>
-        <a href="#cai-dat">Cài đặt</a>
-        <a href="#yeu-cau">Yêu cầu</a>
-        <a href="https://github.com/hauvuvan/PDFLabs/releases" target="_blank" rel="noopener">Phát hành</a>
+        <a href="#features">Tính năng</a>
+        <a href="#downloads">Tải về</a>
+        <a href="#install">Cài đặt</a>
       </nav>
+      <a href="https://github.com/hauvuvan/PDFLabs/releases/download/v3.3.0/PDFLabs-3.3.0-macOS-arm64.dmg" class="btn btn-primary btn-sm" id="nav-download-btn">Tải v3.3.0</a>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="badge">Phiên bản mới nhất · v3.3.0 (Build 18) · macOS Apple Silicon</div>
-      <h1>PDFLabs v3.3.0</h1>
-      <p class="lead">
-        Bộ công cụ xử lý PDF chuyên sâu thiết kế riêng cho macOS — OCR 1 chạm ra Word Toán OMML/MathType &amp; Excel gộp ô, Trợ lý AI cục bộ 100% offline, biên tập, bảo mật và tự động hoá quy trình.
-      </p>
-
-      <div class="cta-group">
-        <a class="btn-primary" href="https://github.com/hauvuvan/PDFLabs/releases/latest/download/PDFLabs-3.3.0-macOS-arm64.dmg">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          Tải về cho macOS (Apple Silicon .dmg)
-        </a>
-        <a class="btn-secondary" href="https://github.com/hauvuvan/PDFLabs/releases" target="_blank" rel="noopener">
-          Xem tất cả bản phát hành
-        </a>
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="hero-badge" id="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>macOS 14+ · Apple Silicon · v3.3.0</span>
+        </div>
+        <h1>Bộ công cụ PDF native cho macOS.</h1>
+        <p class="hero-subtitle">
+          OCR công thức toán và bảng phức tạp 1 chạm, trình xem PDF đa tab kèm trợ lý AI cục bộ, và quy trình tự động hoá tài liệu chạy hoàn toàn offline trên máy Mac.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/hauvuvan/PDFLabs/releases/download/v3.3.0/PDFLabs-3.3.0-macOS-arm64.dmg" class="btn btn-primary" id="hero-download-btn">Tải PDFLabs 3.3.0 (.dmg)</a>
+          <a href="#downloads" class="btn btn-secondary">Xem các phiên bản</a>
+        </div>
+        <div class="hero-frame">
+          <img src="assets/screen-main.png" alt="Giao diện chính PDFLabs trên macOS hiển thị 15 công cụ PDF native" width="1360" height="880" loading="eager">
+        </div>
       </div>
+    </section>
 
-      <div class="meta-card">
-        <div class="meta-row">
-          <div class="meta-pills">
-            <span>Tệp: <strong>PDFLabs-3.3.0-macOS-arm64.dmg</strong></span>
-            <span>Dung lượng: <strong>93,7 MB</strong> (98.197.943 byte)</span>
-            <span>Nền tảng: <strong>macOS 14.0+ (M1–M4)</strong></span>
+    <section id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Giao diện thực tế</div>
+          <h2 class="section-title">Thiết kế cho công việc tài liệu chuyên sâu.</h2>
+          <p class="section-desc">
+            Mọi công cụ được xây dựng native bằng SwiftUI và xử lý cục bộ trên Apple Silicon — không tải tài liệu nhạy cảm lên máy chủ bên thứ ba.
+          </p>
+        </div>
+
+        <div class="feature-stack">
+          <article class="feature-row">
+            <div class="feature-copy">
+              <span class="feature-index">01</span>
+              <h3>OCR Toán &amp; Bảng phức tạp 1 chạm</h3>
+              <p>
+                Chuyển đề thi, tài liệu scan chứa công thức toán, bảng biến thiên và bảng dữ liệu nhiều cột thành văn bản sạch sẵn sàng biên tập mà không cần gõ lại.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Xuất Word toán</strong><span>Chuyển công thức sang định dạng OMML / MathType gốc</span></li>
+                <li><strong>Xuất Excel</strong><span>Nhận diện bảng phức tạp và giữ nguyên cấu trúc gộp ô (.xlsx)</span></li>
+                <li><strong>Hình vẽ tự động</strong><span>Tự động cắt và nhúng hình vẽ, đồ thị, bảng biến thiên vào tài liệu</span></li>
+                <li><strong>Chạy cục bộ</strong><span>Hỗ trợ offline Qwen2.5-VL 7B / 3B, Apple Vision và RapidLaTeXOCR</span></li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <img src="assets/screen-ocr.png" alt="Màn hình OCR và công thức toán trong PDFLabs với Qwen2.5-VL 7B trên đề thi toán" width="929" height="598" loading="lazy">
+              <div class="media-caption">
+                <span>OCR PDF / Ảnh · Qwen2.5-VL 7B</span>
+                <span>Xuất Word (.docx) &amp; Excel (.xlsx)</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-row reverse">
+            <div class="feature-copy">
+              <span class="feature-index">02</span>
+              <h3>Xem PDF đa tab &amp; Trợ lý AI cục bộ</h3>
+              <p>
+                Đọc nhiều tài liệu song song trong cùng cửa sổ native, đối chiếu hai bản PDF cạnh nhau và đặt câu hỏi trực tiếp trên từng trang hoặc vùng chụp chọn.
+              </p>
+              <ul class="spec-list">
+                <li><strong>Đọc &amp; So sánh</strong><span>Mở nhiều tab mượt mà, so sánh 2 file PDF song song trực quan</span></li>
+                <li><strong>Hỏi đáp theo vùng</strong><span>Khoanh vùng bất kỳ trên trang PDF để hỏi đáp, tóm tắt, giải thích</span></li>
+                <li><strong>Chấm bài nhanh</strong><span>Ghi chú trực tiếp và rà soát lỗi lời giải ngay trong trình xem</span></li>
+                <li><strong>Riêng tư tuyệt đối</strong><span>Kết nối trực tiếp Ollama hoặc mô hình GGUF cục bộ không cần internet</span></li>
+              </ul>
+            </div>
+            <div class="feature-media feature-media-portrait">
+              <img src="assets/screen-ai-chat.png" alt="Khung Trợ lý AI tích hợp bên phải trình xem PDF trong PDFLabs" width="357" height="843" loading="lazy">
+            </div>
+          </article>
+
+          <div class="automation-block">
+            <div class="automation-head">
+              <div>
+                <span class="feature-index">03</span>
+                <h3>Tự động hoá tài liệu &amp; Đề thi</h3>
+              </div>
+              <p>
+                Từ xử lý watermark phức tạp, dịch thuật giữ nguyên bố cục đến trộn đề thi và kết nối agent qua MCP — toàn bộ quy trình vận hành gọn trong một ứng dụng duy nhất.
+              </p>
+            </div>
+            <div class="numbered-grid">
+              <div class="numbered-item">
+                <span class="num">01</span>
+                <h4>Xoá &amp; Thêm watermark hàng loạt</h4>
+                <p>Tự động nhận diện và gỡ bỏ chữ vân mờ, logo chìm hoặc khoanh vùng thủ công; thêm watermark chữ/ảnh hàng loạt cho nhiều file PDF.</p>
+              </div>
+              <div class="numbered-item">
+                <span class="num">02</span>
+                <h4>Dịch giữ bố cục &amp; Song ngữ 2 cột</h4>
+                <p>Dịch trực tiếp tài liệu PDF bảo toàn định dạng gốc hoặc xuất bản song ngữ đối chiếu 2 cột phục vụ nghiên cứu và giảng dạy.</p>
+              </div>
+              <div class="numbered-item">
+                <span class="num">03</span>
+                <h4>Ngân hàng câu hỏi &amp; Trộn đề thi</h4>
+                <p>Tách câu hỏi tự động, quản lý ngân hàng đề, trộn nhiều mã đề cho học sinh/giáo viên và kiểm tra lỗi lời giải bằng AI.</p>
+              </div>
+              <div class="numbered-item">
+                <span class="num">04</span>
+                <h4>Pipeline 1 chạm &amp; Watch Folder</h4>
+                <p>Kết nối chuỗi thao tác (ghép, tách, nén, OCR, đổi tên) chạy chỉ với 1 chạm hoặc tự động kích hoạt khi thả file vào thư mục theo dõi.</p>
+              </div>
+              <div class="numbered-item">
+                <span class="num">05</span>
+                <h4>MCP Server tích hợp 32 tools</h4>
+                <p>Cho phép các trợ lý AI và coding agent gọi trực tiếp 32 công cụ xử lý PDF cục bộ qua giao thức Model Context Protocol chuẩn.</p>
+              </div>
+              <div class="numbered-item">
+                <span class="num">06</span>
+                <h4>Công cụ dòng lệnh pdflabs CLI</h4>
+                <p>Đưa mọi tác vụ ghép, tách, nén, xoá trang, OCR và chuyển đổi vào shell script hoặc quy trình tự động hoá hệ thống.</p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="sha-box">
-          <span>SHA-256:</span>
-          <code id="sha256">321ff0f2ba9b3f6bf5cafdf6dfea9d8b25379d3f7746e13afa2bcb4f712bcd5f</code>
-          <button class="copy-btn" type="button" onclick="copySha()">Sao chép</button>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Phát hành</div>
+          <h2 class="section-title">Tải bản cài đặt macOS.</h2>
+          <p class="section-desc">
+            Gói cài đặt gốc dạng ảnh đĩa `.dmg` kèm tệp kiểm tra toàn vẹn `SHA256SUMS.txt` cho mọi phiên bản phát hành chính thức.
+          </p>
+        </div>
+
+        <div class="release-card" id="latest-release-card">
+          <div class="release-card-top">
+            <div>
+              <div class="release-meta-row">
+                <span class="pill-latest">Mới nhất</span>
+                <span class="release-meta-text" id="latest-meta">macOS 14+ · Apple Silicon (arm64) · 93,7 MB</span>
+              </div>
+              <h3 id="latest-title">PDFLabs v3.3.0 (build 18)</h3>
+              <p class="release-card-sub" id="latest-subtitle">Phát hành ngày 14/12/2026 · Gói cài đặt độc lập Apple Silicon</p>
+            </div>
+            <div class="release-actions">
+              <a href="https://github.com/hauvuvan/PDFLabs/releases/download/v3.3.0/PDFLabs-3.3.0-macOS-arm64.dmg" class="btn btn-primary" id="latest-dmg-link">Tải PDFLabs-3.3.0-macOS-arm64.dmg</a>
+              <a href="https://github.com/hauvuvan/PDFLabs/releases/download/v3.3.0/SHA256SUMS.txt" class="btn btn-secondary" id="latest-sha-link">SHA256SUMS.txt</a>
+            </div>
+          </div>
+          <div class="sha-bar">
+            <div class="sha-content">
+              <span class="sha-label">SHA-256</span>
+              <code class="sha-value" id="latest-sha-value">321ff0f2ba9b3f6bf5cafdf6dfea9d8b25379d3f7746e13afa2bcb4f712bcd5f</code>
+            </div>
+            <button type="button" class="copy-btn" data-copy="321ff0f2ba9b3f6bf5cafdf6dfea9d8b25379d3f7746e13afa2bcb4f712bcd5f" id="copy-sha-btn">Sao chép SHA-256</button>
+          </div>
+        </div>
+
+        <div class="releases-table-wrap">
+          <div class="releases-table-head">
+            <h4>Tất cả phiên bản phát hành</h4>
+            <span class="releases-status" id="releases-status">Đồng bộ từ GitHub Releases</span>
+          </div>
+          <div class="releases-table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phiên bản</th>
+                  <th>Ngày phát hành</th>
+                  <th>Ghi chú</th>
+                  <th>Tệp tải về</th>
+                </tr>
+              </thead>
+              <tbody id="releases-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="tinh-nang">
-      <div class="section-head">
-        <h2>Tính năng nổi bật</h2>
-        <p>Tích hợp trọn vẹn từ xem, chú thích, OCR công thức toán và bảng biểu đến tự động hoá hàng loạt ngay trên máy Mac.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">📑</div>
-          <h3>Xem PDF đa tab &amp; So sánh song song</h3>
-          <p>Mở nhiều tài liệu cùng lúc với giao diện macOS native mượt mà, ghi chú trực tiếp trên trang và đối chiếu hai bản PDF cạnh nhau.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">∑</div>
-          <h3>OCR 1 chạm: Đề thi → Word Toán OMML/MathType &amp; Bảng CO/CQ → Excel gộp ô</h3>
-          <p>Nhận diện công thức toán học xuất chuẩn Word OMML/MathType, tự cắt hình vẽ minh hoạ và trích xuất bảng biểu CO/CQ giữ nguyên ô gộp sang Excel + Word.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🤖</div>
-          <h3>Trợ lý AI cục bộ Ollama/GGUF &amp; Chụp vùng hỏi đáp</h3>
-          <p>Hỏi đáp trực tiếp trên nội dung PDF hoặc khoanh vùng hình ảnh/biểu đồ để giải thích ngay lập tức bằng Ollama Vision hoặc mô hình GGUF 100% riêng tư.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">💧</div>
-          <h3>Thêm/Xoá Watermark hàng loạt (kể cả chữ vân mờ)</h3>
-          <p>Đóng dấu bản quyền đồng loạt hoặc làm sạch watermark nền, chữ chìm, chữ vân mờ trên hàng trăm trang PDF chỉ trong một thao tác.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🌐</div>
-          <h3>Dịch tài liệu giữ bố cục &amp; Song ngữ 2 cột</h3>
-          <p>Dịch PDF đa ngôn ngữ bảo toàn định dạng trang gốc hoặc xuất bản song ngữ 2 cột tiện đối chiếu học thuật và kỹ thuật.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">📝</div>
-          <h3>Ngân hàng câu hỏi &amp; Trộn đề thi</h3>
-          <p>Quản lý kho câu hỏi có công thức toán, đảo câu hỏi và đáp án tự động tạo nhiều mã đề thi kèm bảng đáp án chuẩn xác.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">⚡</div>
-          <h3>Biên tập, Bảo mật AES-256, Pipeline 1 chạm &amp; Watch Folder</h3>
-          <p>Gộp, tách, nén, xoay, mã hoá AES-256 và thiết lập Pipeline 1 chạm hoặc Watch Folder tự động xử lý tệp mới thả vào thư mục.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🛠️</div>
-          <h3>MCP Server 32 tools &amp; CLI <code>pdflabs</code></h3>
-          <p>Tích hợp sẵn MCP Server với 32 công cụ PDF cho AI Agent và giao diện dòng lệnh <code>pdflabs</code> phục vụ kịch bản tự động hoá.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="cai-dat">
-      <div class="section-head">
-        <h2>Hướng dẫn cài đặt 3 bước trên macOS</h2>
-        <p>Cài đặt nhanh chóng trong chưa đầy một phút, không cần cấu hình môi trường Python phức tạp.</p>
-      </div>
-
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Mở tệp .dmg và kéo vào Applications</h3>
-          <p>Mở tệp <code>PDFLabs-3.3.0-macOS-arm64.dmg</code> vừa tải về, sau đó kéo biểu tượng <strong>PDFLabs</strong> thả vào thư mục <strong>Applications</strong>.</p>
+    <section id="install">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Bắt đầu</div>
+          <h2 class="section-title">Cài đặt trong ba bước.</h2>
+          <p class="section-desc">
+            Tải trực tiếp, kéo vào thư mục Ứng dụng và tuỳ chọn kích hoạt mô hình thị giác cục bộ cho OCR toán học.
+          </p>
         </div>
 
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Cho phép mở lần đầu trên macOS</h3>
-          <p>Vì ứng dụng được ký cục bộ (chưa qua Apple Notarization), lần đầu mở hãy bấm chuột phải vào <strong>PDFLabs.app</strong> → chọn <strong>Mở</strong>, hoặc chạy lệnh sau trong Terminal:</p>
-          <code class="cmd">xattr -cr /Applications/PDFLabs.app</code>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Cài đặt ứng dụng</h3>
+            <p>Mở tệp <code>PDFLabs-3.3.0-macOS-arm64.dmg</code> vừa tải về và kéo biểu tượng <code>PDFLabs.app</code> vào thư mục <code>/Applications</code>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Xác thực lần mở đầu tiên</h3>
+            <p>Nếu macOS Gatekeeper hiển thị cảnh báo với bản phát hành độc lập, mở Terminal và chạy lệnh gỡ cờ cách ly:</p>
+            <div class="code-box">
+              <code>xattr -cr /Applications/PDFLabs.app</code>
+              <button type="button" class="copy-btn" data-copy="xattr -cr /Applications/PDFLabs.app">Sao chép</button>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Bật OCR Toán &amp; AI offline (tuỳ chọn)</h3>
+            <p>Cài đặt Ollama và tải mô hình thị giác cục bộ để nhận diện công thức toán và hỏi đáp PDF không cần mạng:</p>
+            <div class="code-box">
+              <code>ollama pull qwen2.5vl:7b</code>
+              <button type="button" class="copy-btn" data-copy="ollama pull qwen2.5vl:7b">Sao chép</button>
+            </div>
+          </div>
         </div>
-
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Mở PDFLabs &amp; kích hoạt AI cục bộ (tuỳ chọn)</h3>
-          <p>Khởi chạy PDFLabs từ Applications. Để dùng OCR Toán/Bảng &amp; Chụp vùng hỏi đáp 100% offline qua Ollama, cài thêm model Vision:</p>
-          <code class="cmd">ollama pull qwen2.5vl:7b</code>
-        </div>
-      </div>
-    </section>
-
-    <section id="yeu-cau">
-      <div class="req-box">
-        <div>
-          <h2 style="font-size:1.3rem; margin-bottom:6px; letter-spacing:-0.02em;">Yêu cầu hệ thống</h2>
-          <p style="color:var(--text-secondary); font-size:0.93rem;">Tối ưu hiệu năng bản địa cho máy Mac dùng chip Apple Silicon.</p>
-        </div>
-        <ul class="req-list">
-          <li><strong>Hệ điều hành:</strong> macOS 14.0 (Sonoma) trở lên</li>
-          <li><strong>Kiến trúc:</strong> Apple Silicon (M1 / M2 / M3 / M4)</li>
-          <li><strong>Dung lượng tải:</strong> 93,7 MB (.dmg)</li>
-        </ul>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <p>PDFLabs v3.3.0 (Build 18) · Phát hành chính thức cho macOS Apple Silicon</p>
-      <div class="links">
-        <a href="https://github.com/hauvuvan/PDFLabs/releases/latest/download/PDFLabs-3.3.0-macOS-arm64.dmg">Tải .dmg mới nhất</a>
-        <a href="https://github.com/hauvuvan/PDFLabs/releases" target="_blank" rel="noopener">GitHub Releases</a>
-        <a href="https://github.com/hauvuvan/PDFLabs" target="_blank" rel="noopener">Trang phân phối GitHub</a>
+    <div class="container footer-inner">
+      <span>PDFLabs · macOS Native</span>
+      <div class="footer-links">
+        <a href="https://github.com/hauvuvan/PDFLabs/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
       </div>
     </div>
   </footer>
 
   <script>
-    function copySha() {
-      var el = document.getElementById('sha256');
-      var btn = document.querySelector('.copy-btn');
-      if (!el || !navigator.clipboard) return;
-      navigator.clipboard.writeText(el.textContent.trim()).then(function () {
-        var old = btn.textContent;
-        btn.textContent = 'Đã chép';
-        setTimeout(function () { btn.textContent = old; }, 1600);
-      });
-    }
+    (function () {
+      const REPO = "hauvuvan/PDFLabs";
+      const API_URL = "https://api.github.com/repos/" + REPO + "/releases";
+
+      const FALLBACK_RELEASES = [
+        {
+          tag_name: "v3.3.0",
+          name: "PDFLabs v3.3.0 (macOS Apple Silicon)",
+          published_at: "2026-12-14T07:15:08Z",
+          html_url: "https://github.com/hauvuvan/PDFLabs/releases/tag/v3.3.0",
+          body: "Bản phát hành ổn định v3.3.0 (build 18) cho macOS 14+ Apple Silicon. Bao gồm OCR toán học Qwen2.5-VL, xem PDF đa tab kèm trợ lý AI cục bộ, xoá watermark vân mờ, trộn đề và MCP Server 32 tools.",
+          assets: [
+            {
+              name: "PDFLabs-3.3.0-macOS-arm64.dmg",
+              size: 98197943,
+              browser_download_url: "https://github.com/hauvuvan/PDFLabs/releases/download/v3.3.0/PDFLabs-3.3.0-macOS-arm64.dmg"
+            },
+            {
+              name: "SHA256SUMS.txt",
+              size: 96,
+              browser_download_url: "https://github.com/hauvuvan/PDFLabs/releases/download/v3.3.0/SHA256SUMS.txt"
+            }
+          ]
+        }
+      ];
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return "";
+        if (bytes < 1024) return bytes + " B";
+        const kb = bytes / 1024;
+        if (kb < 1024) return kb.toFixed(1).replace(".", ",") + " KB";
+        const mb = bytes / (1024 * 1024);
+        return mb.toFixed(1).replace(".", ",") + " MB";
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "—";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const yyyy = d.getFullYear();
+        return dd + "/" + mm + "/" + yyyy;
+      }
+
+      function summarizeNotes(body) {
+        if (!body) return "Phiên bản phát hành chính thức cho macOS.";
+        const lines = body
+          .split(/\r?\n/)
+          .map(function (l) {
+            return l.replace(/^[#>*\-\s]+/, "").replace(/`+/g, "").trim();
+          })
+          .filter(function (l) {
+            return l.length > 0 && !/^sha-?256/i.test(l) && !/^https?:\/\//i.test(l);
+          });
+        const text = lines.slice(0, 2).join(" ");
+        return text.length > 180 ? text.slice(0, 177) + "..." : (text || "Phiên bản phát hành chính thức cho macOS.");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderReleases(releases) {
+        const tbody = document.getElementById("releases-tbody");
+        if (!tbody) return;
+
+        tbody.innerHTML = releases.map(function (rel) {
+          const assets = (rel.assets || []).filter(function (a) {
+            return /\.(dmg|zip|pkg|txt)$/i.test(a.name);
+          });
+
+          const assetsHtml = assets.length
+            ? assets.map(function (a) {
+                return (
+                  '<a class="asset-link" href="' + escapeHtml(a.browser_download_url) + '">' +
+                    "<span>" + escapeHtml(a.name) + "</span>" +
+                    '<span class="asset-size">' + escapeHtml(formatBytes(a.size)) + "</span>" +
+                  "</a>"
+                );
+              }).join("")
+            : '<a class="asset-link" href="' + escapeHtml(rel.html_url || "#") + '"><span>Xem trên GitHub</span></a>';
+
+          return (
+            "<tr>" +
+              '<td class="td-version"><a href="' + escapeHtml(rel.html_url || "#") + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(rel.tag_name) + "</a></td>" +
+              '<td class="td-date">' + escapeHtml(formatDate(rel.published_at)) + "</td>" +
+              '<td class="td-notes">' + escapeHtml(summarizeNotes(rel.body)) + "</td>" +
+              '<td><div class="asset-links">' + assetsHtml + "</div></td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function updateLatestFromRelease(rel) {
+        if (!rel || !rel.tag_name) return;
+        const dmg = (rel.assets || []).find(function (a) { return /\.dmg$/i.test(a.name); });
+        const sha = (rel.assets || []).find(function (a) { return /SHA256/i.test(a.name); });
+
+        if (dmg) {
+          const navBtn = document.getElementById("nav-download-btn");
+          const heroBtn = document.getElementById("hero-download-btn");
+          const latestDmg = document.getElementById("latest-dmg-link");
+          const latestMeta = document.getElementById("latest-meta");
+          const verClean = rel.tag_name.replace(/^v/i, "");
+
+          if (navBtn) {
+            navBtn.href = dmg.browser_download_url;
+            navBtn.textContent = "Tải " + rel.tag_name;
+          }
+          if (heroBtn) {
+            heroBtn.href = dmg.browser_download_url;
+            heroBtn.textContent = "Tải PDFLabs " + verClean + " (.dmg)";
+          }
+          if (latestDmg) {
+            latestDmg.href = dmg.browser_download_url;
+            latestDmg.textContent = "Tải " + dmg.name;
+          }
+          if (latestMeta && dmg.size) {
+            latestMeta.textContent = "macOS 14+ · Apple Silicon (arm64) · " + formatBytes(dmg.size);
+          }
+        }
+        if (sha) {
+          const latestSha = document.getElementById("latest-sha-link");
+          if (latestSha) latestSha.href = sha.browser_download_url;
+        }
+      }
+
+      function bindCopyButtons() {
+        document.querySelectorAll("[data-copy]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const text = btn.getAttribute("data-copy");
+            const original = btn.textContent;
+            if (!text) return;
+
+            function showCopied() {
+              btn.textContent = "Đã sao chép";
+              btn.classList.add("copied");
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove("copied");
+              }, 1800);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+                fallbackCopy(text);
+                showCopied();
+              });
+            } else {
+              fallbackCopy(text);
+              showCopied();
+            }
+          });
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Render static fallback immediately
+      renderReleases(FALLBACK_RELEASES);
+      bindCopyButtons();
+
+      // Fetch live GitHub Releases
+      const statusEl = document.getElementById("releases-status");
+      fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (Array.isArray(data) && data.length > 0) {
+            const published = data.filter(function (r) { return !r.draft; });
+            if (published.length > 0) {
+              renderReleases(published);
+              updateLatestFromRelease(published[0]);
+              if (statusEl) {
+                statusEl.textContent = published.length + " phiên bản từ GitHub Releases";
+              }
+            }
+          }
+        })
+        .catch(function () {
+          if (statusEl) {
+            statusEl.textContent = "Hiển thị dữ liệu phát hành cục bộ (v3.3.0)";
+          }
+        });
+    })();
   </script>
 </body>
 </html>
