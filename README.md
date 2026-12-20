@@ -1,36 +1,42 @@
-# PDFLabs cho macOS
+# PDFLabs cho macOS & Windows
 
-**PDFLabs** là bộ công cụ xử lý PDF native cho macOS (Apple Silicon): nổi bật với **Dịch thuật PDF tức thì & giữ nguyên bố cục** (bôi đen dịch ngay `⌘T`, xuất bản song ngữ 2 cột, chạy offline hoặc Cloud API), cùng **OCR Toán & Bảng 1 chạm** và **Trợ lý AI cục bộ**.
+**PDFLabs** là bộ công cụ xử lý PDF & AI đa nền tảng cho **macOS (Apple Silicon)** và **Windows 10/11 (64-bit)**: nổi bật với **Sửa chữ thật trong PDF kiểu Acrobat/Foxit**, **Ký tên điện tử (eSign) & Smart Redact PII**, **Dịch thuật PDF tức thì & giữ nguyên bố cục** (song ngữ 2 cột, chạy offline hoặc Cloud API), cùng **OCR Toán & Bảng 1 chạm** và **Trợ lý AI cục bộ**.
 
 - **Trang giới thiệu & tải về:** https://hauvuvan.github.io/PDFLabs/
-- **Tải bản mới nhất (`v3.6.1` — macOS Apple Silicon `.dmg`):** https://github.com/hauvuvan/PDFLabs/releases/latest/download/PDFLabs-3.6.1-macOS-arm64.dmg
+- **Tải bản cài đặt Windows 10/11 64-bit (`v3.6.9` — `.exe` Setup):** https://github.com/hauvuvan/PDFLabs/releases/download/v3.6.9/PDFLabs-Setup-3.6.9-Windows-x64.exe
+- **Tải bản Portable Windows 64-bit (`v3.6.9` — `.zip`):** https://github.com/hauvuvan/PDFLabs/releases/download/v3.6.9/PDFLabs-3.6.9-Windows-x64-Portable.zip
+- **Tải bản cài đặt macOS Apple Silicon (`v3.6.9` — `.dmg`):** https://github.com/hauvuvan/PDFLabs/releases/download/v3.6.9/PDFLabs-3.6.9-macOS-arm64.dmg
 - **Tất cả bản phát hành:** https://github.com/hauvuvan/PDFLabs/releases
 
 ## Điểm nhấn tính năng
 
 - **Sửa chữ thật bên trong PDF (kiểu Acrobat / Foxit):** Sửa trực tiếp ngay trong ô (WYSIWYG), hiển thị & chọn font hệ thống có tìm kiếm, chỉnh cỡ chữ, màu, đậm/nghiêng/gạch chân, căn lề (trái/giữa/phải/đều), giãn dòng/giãn chữ, giữ nền màu hộp tiêu đề, chế độ Theo đoạn / Theo dòng, và Tìm & Thay thế hàng loạt.
-- **Ký tên điện tử (eSign) & Smart Redact:** Vẽ tay, gõ chữ hoặc tải ảnh tách nền trắng để ký & đóng dấu trực tiếp lên PDF; tự quét và che vĩnh viễn dữ liệu nhạy cảm Việt Nam (CCCD/CMND, SĐT, Email, MST, STK/Thẻ, Ngày sinh).
-- **Dịch thuật PDF thông minh:** Bôi đen từ/câu/đoạn để dịch tức thì (`⌘T` hoặc tự động) kèm Giải thích chi tiết cho 7 ngôn ngữ; dịch toàn bộ PDF giữ nguyên bố cục, ảnh, đồ thị và công thức Toán LaTeX; xuất bản Song ngữ 2 cột (`Gốc | Dịch`) hoặc Xen kẽ; hỗ trợ cả Offline (`llama-server` / Ollama với Qwen3 4B, TranslateGemma 4B, Qwen2.5 7B) lẫn Cloud API (Gemini / OpenAI).
+- **Ký tên điện tử (eSign) & Smart Redact:** Vẽ tay, gõ chữ hoặc tải ảnh chữ ký/con dấu trực tiếp lên PDF; tự quét và che vĩnh viễn dữ liệu nhạy cảm Việt Nam (CCCD/CMND, SĐT, Email, MST, STK/Thẻ, Ngày sinh).
+- **Dịch thuật PDF thông minh:** Bôi đen từ/câu/đoạn để dịch tức thì kèm Giải thích chi tiết cho 7 ngôn ngữ; dịch toàn bộ PDF giữ nguyên bố cục, ảnh, đồ thị và công thức Toán LaTeX; xuất bản Song ngữ 2 cột (`Gốc | Dịch`) hoặc Xen kẽ; hỗ trợ cả Offline (`llama-server` / Ollama với Qwen3 4B, TranslateGemma 4B, Qwen2.5 7B) lẫn Cloud API (Gemini / OpenAI).
 - **OCR Toán & Bảng phức tạp 1 chạm:** Xuất Word (OMML / MathType) và Excel (`.xlsx`) giữ nguyên cấu trúc bảng và tự động cắt hình vẽ.
-- **Xem PDF đa tab & Trợ lý AI cục bộ:** Kéo thả PDF mở ngay, thanh công cụ 3 vùng gọn gàng, so sánh 2 file PDF song song, khoanh vùng hỏi đáp trực tiếp trên trang.
-- **Tự động hoá tài liệu & Đề thi:** Xoá/thêm watermark hàng loạt, trộn đề thi, Pipeline 1 chạm, Watch Folder, MCP Server 32 tools và `pdflabs` CLI.
+- **Xem PDF đa tab & Trợ lý AI cục bộ:** Kéo thả PDF mở ngay, hoàn tác/làm lại (`Undo`/`Redo`), thanh công cụ tuỳ biến ghim nhanh, so sánh 2 file PDF song song, khoanh vùng hỏi đáp trực tiếp trên trang.
+- **Tự động hoá tài liệu:** Xoá/thêm watermark hàng loạt, chuyển Word sang PDF, Pipeline 1 chạm, Watch Folder, MCP Server 32 tools và `pdflabs` CLI.
 
-## Thông tin gói cài đặt v3.6.1 (Build 26)
+## Thông tin gói cài đặt v3.6.9 (Build 34)
 
-- **Tệp:** `PDFLabs-3.6.1-macOS-arm64.dmg`
-- **Dung lượng:** `92,8 MB` (`97.306.575` byte)
+### Windows 10 / 11 (64-bit)
+- **Bộ cài chuẩn (Inno Setup):** `PDFLabs-Setup-3.6.9-Windows-x64.exe` (`42,2 MB` / `44.286.963` byte)
+  - SHA-256: `bc4148b4c21afaf986628f251923b7e80b7a4b656dbc17df62d779327f23de96`
+- **Bản chạy ngay (Portable):** `PDFLabs-3.6.9-Windows-x64-Portable.zip` (`45,7 MB` / `47.926.332` byte)
+  - SHA-256: `012ac793145b28e586b4ac31c821c962f0fd59d85a6a50fd2240ca48e7f41442`
+- **Yêu cầu hệ thống:** Windows 10 / Windows 11 (64-bit / ARM64 tương thích x64, Microsoft Edge WebView2 có sẵn trên Windows 10/11). Hỗ trợ cài đặt không cần quyền Admin, tạo lối tắt Desktop/Start Menu và tích hợp menu chuột phải `Open with PDFLabs` cho tệp `.pdf`.
+
+### macOS Apple Silicon (M1 / M2 / M3 / M4)
+- **Ảnh đĩa cài đặt:** `PDFLabs-3.6.9-macOS-arm64.dmg` (`95,3 MB` / `99.883.612` byte)
+  - SHA-256: `4a2a0228ec22930fd7ef398ea3d89130ae1780e689cd4c32659acf83b3b6809d`
 - **Xác thực:** Đã ký **Apple Developer ID Application** (`HGYZ84R6PB`)
-- **Yêu cầu hệ thống:** macOS 14.0+ (Apple Silicon M1 / M2 / M3 / M4)
-- **SHA-256:**
-  ```text
-  b6ac35abab9fb457b8b4e4d1ddc0779cfce0388131de458a893c3a647cbecb39
-  ```
+- **Yêu cầu hệ thống:** macOS 14.0+ (Apple Silicon `arm64`)
 
-## Hướng dẫn cài đặt 3 bước trên macOS
+## Hướng dẫn cài đặt nhanh
 
-1. **Mở tệp `.dmg`** và kéo **PDFLabs** vào thư mục **Applications**.
-2. **Mở ứng dụng:** Đã ký Apple Developer ID Application — kéo vào Applications và mở dùng ngay.
-3. **Sử dụng OCR & AI offline (tuỳ chọn):** Chạy `ollama pull qwen2.5vl:7b` để dùng OCR Toán/Bảng & Trợ lý AI 100% offline.
+- **Trên Windows:** Chạy `PDFLabs-Setup-3.6.9-Windows-x64.exe` (nếu Windows SmartScreen hỏi xác nhận cho ứng dụng mới phát hành, bấm **More info → Run anyway**), chọn tạo biểu tượng Desktop / tích hợp mở `.pdf` và bấm **Install**. Hoặc giải nén bản `Portable.zip` và chạy `PDFLabs.exe`.
+- **Trên macOS:** Mở `PDFLabs-3.6.9-macOS-arm64.dmg` và kéo **PDFLabs** vào thư mục **Applications**.
+- **OCR & AI offline (tuỳ chọn):** Cài đặt Ollama và chạy `ollama pull qwen2.5vl:7b` để dùng OCR Toán/Bảng & Trợ lý AI 100% offline.
 
 ---
 
