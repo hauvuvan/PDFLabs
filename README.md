@@ -3,8 +3,8 @@
 **PDFLabs** là bộ công cụ xử lý PDF & AI đa nền tảng cho **macOS (Apple Silicon)** và **Windows 10/11 (64-bit)**: nổi bật với **Sửa chữ thật trong PDF kiểu Acrobat/Foxit**, **Ký tên điện tử (eSign) & Smart Redact PII**, **Dịch thuật PDF tức thì & giữ nguyên bố cục** (song ngữ 2 cột, chạy offline hoặc Cloud API), cùng **OCR Toán & Bảng 1 chạm** và **Trợ lý AI cục bộ**.
 
 - **Trang giới thiệu & tải về:** https://hauvuvan.github.io/PDFLabs/
-- **Tải bản cài đặt Windows 10/11 64-bit (`v3.6.9` — `.exe` Setup):** https://github.com/hauvuvan/PDFLabs/releases/download/v3.6.9/PDFLabs-Setup-3.6.9-Windows-x64.exe
-- **Tải bản Portable Windows 64-bit (`v3.6.9` — `.zip`):** https://github.com/hauvuvan/PDFLabs/releases/download/v3.6.9/PDFLabs-3.6.9-Windows-x64-Portable.zip
+- **Tải bản cài đặt Windows 10/11 64-bit (`v3.7.0` — `.exe` Setup, giao diện Desktop đồng bộ macOS):** https://github.com/hauvuvan/PDFLabs/releases/download/v3.7.0/PDFLabs-Setup-3.7.0-Windows-x64.exe
+- **Tải bản Portable Windows 64-bit (`v3.7.0` — `.zip`):** https://github.com/hauvuvan/PDFLabs/releases/download/v3.7.0/PDFLabs-3.7.0-Windows-x64-Portable.zip
 - **Tải bản cài đặt macOS Apple Silicon (`v3.6.9` — `.dmg`):** https://github.com/hauvuvan/PDFLabs/releases/download/v3.6.9/PDFLabs-3.6.9-macOS-arm64.dmg
 - **Tất cả bản phát hành:** https://github.com/hauvuvan/PDFLabs/releases
 
@@ -17,13 +17,13 @@
 - **Xem PDF đa tab & Trợ lý AI cục bộ:** Kéo thả PDF mở ngay, hoàn tác/làm lại (`Undo`/`Redo`), thanh công cụ tuỳ biến ghim nhanh, so sánh 2 file PDF song song, khoanh vùng hỏi đáp trực tiếp trên trang.
 - **Tự động hoá tài liệu:** Xoá/thêm watermark hàng loạt, chuyển Word sang PDF, Pipeline 1 chạm, Watch Folder, MCP Server 32 tools và `pdflabs` CLI.
 
-## Thông tin gói cài đặt v3.6.9 (Build 34)
+## Thông tin gói cài đặt mới nhất
 
-### Windows 10 / 11 (64-bit)
-- **Bộ cài chuẩn (Inno Setup):** `PDFLabs-Setup-3.6.9-Windows-x64.exe` (`42,2 MB` / `44.286.963` byte)
-  - SHA-256: `bc4148b4c21afaf986628f251923b7e80b7a4b656dbc17df62d779327f23de96`
-- **Bản chạy ngay (Portable):** `PDFLabs-3.6.9-Windows-x64-Portable.zip` (`45,7 MB` / `47.926.332` byte)
-  - SHA-256: `012ac793145b28e586b4ac31c821c962f0fd59d85a6a50fd2240ca48e7f41442`
+### Windows 10 / 11 (64-bit) — `v3.7.0` (Giao diện Desktop đồng bộ macOS)
+- **Bộ cài chuẩn (Inno Setup):** `PDFLabs-Setup-3.7.0-Windows-x64.exe` (`42,3 MB` / `44.326.184` byte)
+  - SHA-256: `6897d356c7039dcc308290867eab6269216c438a3df73ada83bd6b59e976a015`
+- **Bản chạy ngay (Portable):** `PDFLabs-3.7.0-Windows-x64-Portable.zip` (`45,7 MB` / `47.969.402` byte)
+  - SHA-256: `662ff1df44b8044b406bcba00650f9c129498c3ab54cee9bb9fd9f0aee2e07e3`
 - **Yêu cầu hệ thống:** Windows 10 / Windows 11 (64-bit / ARM64 tương thích x64, Microsoft Edge WebView2 có sẵn trên Windows 10/11). Hỗ trợ cài đặt không cần quyền Admin, tạo lối tắt Desktop/Start Menu và tích hợp menu chuột phải `Open with PDFLabs` cho tệp `.pdf`.
 
 ### macOS Apple Silicon (M1 / M2 / M3 / M4)
@@ -34,7 +34,7 @@
 
 ## Hướng dẫn cài đặt nhanh
 
-- **Trên Windows:** Chạy `PDFLabs-Setup-3.6.9-Windows-x64.exe` (nếu Windows SmartScreen hỏi xác nhận cho ứng dụng mới phát hành, bấm **More info → Run anyway**), chọn tạo biểu tượng Desktop / tích hợp mở `.pdf` và bấm **Install**. Hoặc giải nén bản `Portable.zip` và chạy `PDFLabs.exe`.
+- **Trên Windows:** Chạy `PDFLabs-Setup-3.7.0-Windows-x64.exe` (nếu Windows SmartScreen hỏi xác nhận cho ứng dụng mới phát hành, bấm **More info → Run anyway**), chọn tạo biểu tượng Desktop / tích hợp mở `.pdf` và bấm **Install**. Hoặc giải nén bản `Portable.zip` và chạy `PDFLabs.exe`.
 - **Trên macOS:** Mở `PDFLabs-3.6.9-macOS-arm64.dmg` và kéo **PDFLabs** vào thư mục **Applications**.
 - **OCR & AI offline (tuỳ chọn):** Cài đặt Ollama và chạy `ollama pull qwen2.5vl:7b` để dùng OCR Toán/Bảng & Trợ lý AI 100% offline.
 
